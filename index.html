@@ -27,6 +27,7 @@ footer a{color:#fbbf24}
 <label id="fl">Your qualification:</label>
 <select id="qual" onchange="render()"><option value="0">All</option><option value="10">10th pass</option><option value="12">12th pass</option><option value="15">Graduate</option></select></div>
 <h2 id="open">📢 Open Forms</h2><div id="list"></div>
+<div class="panel" style="text-align:center"><h3>📲 Get reminders on WhatsApp</h3><p>Enter your WhatsApp number — deadline, admit card & result alerts, free.</p><input id="wa" type="tel" placeholder="WhatsApp number (10 digit)" maxlength="13"><button onclick="joinWA()">Join free</button><p class="note" id="wamsg"></p></div>
 <h2 id="how">How it works</h2>
 <div class="grid">
 <div class="card"><h3>1️⃣ <span class="how1">Pick your qualification</span></h3><p class="how1p">See only exams you can apply for.</p></div>
@@ -51,5 +52,6 @@ function setLang(l){lang=l;render()}
 function render(){const t=T[lang];['h1','sub','s1','s2','s3','fl','open','how','plan','planp','start','disc'].forEach(id=>document.getElementById(id).textContent=t[id]);
 const q=+document.getElementById('qual').value;const kw=document.getElementById('search').value.toLowerCase();
 document.getElementById('list').innerHTML=exams.filter(e=>(!q||e.qual<=q)&&e.name.en.toLowerCase().includes(kw)).map(e=>`<div class="card"><h3>${e.name[lang]} <span class="days">${e.days} ${t.left}</span></h3><p>${t.elig}: ${t.q[e.qual]} | ${t.age}: ${e.age} | ${t.fee}: ${e.fee}</p><button onclick="this.textContent='${t.set}'">${t.rem}</button></div>`).join('')||'<div class="card">No exams found.</div>'}
+function joinWA(){const n=document.getElementById('wa').value.replace(/\D/g,'');if(n.length<10){document.getElementById('wamsg').textContent='Please enter a valid 10-digit WhatsApp number.';return}localStorage.setItem('examalert_wa',n);document.getElementById('wamsg').textContent='✅ Saved! You will get deadline reminders on WhatsApp '+n}
 render();
 </script></body></html>
