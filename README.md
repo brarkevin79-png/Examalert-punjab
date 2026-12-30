@@ -1,2 +1,12 @@
-# Examalert-punjab
-This website and app will help people in alerting them in the upcoming government exam. So they cannot miss the deadline and can save their year.
+# ExamAlert Punjab
+
+Government exam form, admit card and result alerts in Punjabi and English — never miss a deadline.
+
+## Run locally
+Open `index.html` in a browser.
+
+## Roadmap
+- Exam list with eligibility filters
+- WhatsApp reminders
+- Document checklist
+- Premium plan
