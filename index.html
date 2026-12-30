@@ -5,19 +5,18 @@
 <select id="qual" onchange="render()"><option value="0">All</option><option value="10">10th pass</option><option value="12">12th pass</option><option value="15">Graduate</option></select></div>
 <div id="list"></div>
 <div class="card"><h3 id="plan">💳 Premium ₹149/year</h3><p id="planp">All exam alerts, admit card and result notices on WhatsApp.</p><button id="start">Start free</button>
-<p class="note" id="disc">Sample data for demo — always verify dates on the official notification before applying.</p></div>
+<p class="note" id="disc">Updated 29 Dec 2026 from public recruitment trackers — always verify on the official notification before applying.</p></div>
 </main>
 <script>
 const exams=[
-{name:{en:"Punjab Police Constable",pa:"ਪੰਜਾਬ ਪੁਲਿਸ ਕਾਂਸਟੇਬਲ"},qual:12,age:"18–28",fee:"₹500",days:3},
-{name:{en:"SSC GD Constable",pa:"SSC GD ਕਾਂਸਟੇਬਲ"},qual:10,age:"18–23",fee:"₹100",days:21},
-{name:{en:"PSSSB Clerk",pa:"PSSSB ਕਲਰਕ"},qual:15,age:"18–37",fee:"₹1000",days:12},
-{name:{en:"Indian Army Agniveer",pa:"ਭਾਰਤੀ ਫੌਜ ਅਗਨੀਵੀਰ"},qual:10,age:"17.5–21",fee:"₹250",days:30},
-{name:{en:"Punjab TET (Teacher)",pa:"ਪੰਜਾਬ TET (ਅਧਿਆਪਕ)"},qual:15,age:"18+",fee:"₹1000",days:45},
-{name:{en:"Railway RRB NTPC",pa:"ਰੇਲਵੇ RRB NTPC"},qual:12,age:"18–30",fee:"₹500",days:18}];
+{name:{en:"PSPCL Clerk — 450 posts",pa:"PSPCL ਕਲਰਕ — 450 ਅਸਾਮੀਆਂ"},qual:15,age:"18–37",fee:"See notice",days:20,last:"18 Jan 2027"},
+{name:{en:"Punjab Master Cadre Teacher — 5,051 posts (detailed notice 31 Dec)",pa:"ਪੰਜਾਬ ਮਾਸਟਰ ਕਾਡਰ ਅਧਿਆਪਕ — 5,051 ਅਸਾਮੀਆਂ (ਵਿਸਥਾਰ ਨੋਟਿਸ 31 ਦਸੰਬਰ)"},qual:15,age:"See notice",fee:"See notice",days:2,last:"Notice 31 Dec 2026"},
+{name:{en:"Bank of Maharashtra Officer — 500 posts",pa:"ਬੈਂਕ ਆਫ਼ ਮਹਾਰਾਸ਼ਟਰ ਅਫ਼ਸਰ — 500 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2,last:"31 Dec 2026"},
+{name:{en:"Eastern Railway Apprentice — 3,304 slots",pa:"ਈਸਟਰਨ ਰੇਲਵੇ ਅਪ੍ਰੈਂਟਿਸ — 3,304 ਸੀਟਾਂ"},qual:10,age:"15–24",fee:"See notice",days:23,last:"21 Jan 2027"},
+{name:{en:"ASRB Technical Assistant — 1,393 posts",pa:"ASRB ਤਕਨੀਕੀ ਸਹਾਇਕ — 1,393 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2,last:"31 Dec 2026"}];
 let lang='en';
-const T={en:{sub:"Government job forms — never miss a deadline",fl:"Your qualification:",elig:"Eligibility",age:"Age",fee:"Fee",left:"days left",rem:"Set reminder",set:"✅ Reminder set",plan:"💳 Premium ₹149/year",planp:"All exam alerts, admit card and result notices on WhatsApp.",start:"Start free",disc:"Sample data for demo — always verify dates on the official notification before applying.",q:{10:"10th pass",12:"12th pass",15:"Graduate"}},
-pa:{sub:"ਸਰਕਾਰੀ ਨੌਕਰੀ ਦੇ ਫਾਰਮ — ਕੋਈ ਤਰੀਕ ਨਾ ਛੁੱਟੇ",fl:"ਤੁਹਾਡੀ ਯੋਗਤਾ:",elig:"ਯੋਗਤਾ",age:"ਉਮਰ",fee:"ਫੀਸ",left:"ਦਿਨ ਬਾਕੀ",rem:"Reminder ਲਗਾਓ",set:"✅ Reminder ਲੱਗ ਗਿਆ",plan:"💳 Premium ₹149/ਸਾਲ",planp:"ਸਾਰੇ exam alerts, admit card ਅਤੇ result ਸੂਚਨਾਵਾਂ WhatsApp ਤੇ।",start:"ਮੁਫ਼ਤ ਸ਼ੁਰੂ ਕਰੋ",disc:"ਇਹ demo data ਹੈ — ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ official notification ਵਿੱਚ ਤਰੀਕ ਜ਼ਰੂਰ ਜਾਂਚੋ।",q:{10:"10ਵੀਂ ਪਾਸ",12:"12ਵੀਂ ਪਾਸ",15:"ਗ੍ਰੈਜੂਏਟ"}}};
+const T={en:{sub:"Government job forms — never miss a deadline",fl:"Your qualification:",elig:"Eligibility",age:"Age",fee:"Fee",left:"days left",rem:"Set reminder",set:"✅ Reminder set",plan:"💳 Premium ₹149/year",planp:"All exam alerts, admit card and result notices on WhatsApp.",start:"Start free",disc:"Updated 29 Dec 2026 from public recruitment trackers — always verify on the official notification before applying.",q:{10:"10th pass",12:"12th pass",15:"Graduate"}},
+pa:{sub:"ਸਰਕਾਰੀ ਨੌਕਰੀ ਦੇ ਫਾਰਮ — ਕੋਈ ਤਰੀਕ ਨਾ ਛੁੱਟੇ",fl:"ਤੁਹਾਡੀ ਯੋਗਤਾ:",elig:"ਯੋਗਤਾ",age:"ਉਮਰ",fee:"ਫੀਸ",left:"ਦਿਨ ਬਾਕੀ",rem:"Reminder ਲਗਾਓ",set:"✅ Reminder ਲੱਗ ਗਿਆ",plan:"💳 Premium ₹149/ਸਾਲ",planp:"ਸਾਰੇ exam alerts, admit card ਅਤੇ result ਸੂਚਨਾਵਾਂ WhatsApp ਤੇ।",start:"ਮੁਫ਼ਤ ਸ਼ੁਰੂ ਕਰੋ",disc:"29 ਦਸੰਬਰ 2026 ਨੂੰ ਅੱਪਡੇਟ — ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ official notification ਵਿੱਚ ਜ਼ਰੂਰ ਜਾਂਚੋ।",q:{10:"10ਵੀਂ ਪਾਸ",12:"12ਵੀਂ ਪਾਸ",15:"ਗ੍ਰੈਜੂਏਟ"}}};
 function setLang(l){lang=l;render()}
 function render(){const t=T[lang];document.getElementById('sub').textContent=t.sub;document.getElementById('fl').textContent=t.fl;document.getElementById('plan').textContent=t.plan;document.getElementById('planp').textContent=t.planp;document.getElementById('start').textContent=t.start;document.getElementById('disc').textContent=t.disc;
 const q=+document.getElementById('qual').value;
