@@ -1,25 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExamAlert Punjab</title><style>body{font-family:system-ui;margin:0;background:linear-gradient(180deg,#fff7ed,#eef4ff);color:#16233f}header{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#f59e0b);color:#fff;padding:34px 20px;text-align:center;border-radius:0 0 28px 28px}header h1{font-size:34px;margin:0}main{max-width:800px;margin:auto;padding:16px}.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #ea580c22;border-left:6px solid #f59e0b}button,select{background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;border:0;padding:11px 18px;border-radius:99px;cursor:pointer;margin:4px;font-weight:700}select{background:#fff;color:#16233f;border:1px solid #fdba74}.days{background:#fee2e2;color:#991b1b;padding:3px 12px;border-radius:99px;font-weight:800}.note{font-size:13px;color:#64748b}</style></head><body>
-<header><h1>🔔 ExamAlert Punjab</h1><p id="sub">Government job forms — never miss a deadline</p><button onclick="setLang('en')">English</button><button onclick="setLang('pa')">ਪੰਜਾਬੀ</button></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExamAlert Punjab — Sarkari Naukri Alerts</title><meta name="description" content="Punjab government job form, admit card and result alerts in Punjabi and English. Never miss a deadline.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#fff7ed;color:#16233f}
+nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 12px #0001;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.logo{font-weight:900;font-size:20px;color:#ea580c}
+.hero{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#f59e0b);color:#fff;text-align:center;padding:56px 20px 64px}
+.hero h1{font-size:42px;margin:0 0 10px}.hero p{font-size:18px;opacity:.95}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#ffffff26;border-radius:16px;padding:14px 22px;min-width:130px}.stat b{font-size:26px;display:block}
+main{max-width:900px;margin:-34px auto 0;padding:16px;position:relative}
+.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #ea580c22;margin:14px 0}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #ea580c18;border-left:6px solid #f59e0b}
+button,select,input{background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;border:0;padding:11px 18px;border-radius:99px;cursor:pointer;margin:4px;font-weight:700}
+select,input{background:#fff;color:#16233f;border:1px solid #fdba74}
+input{width:min(320px,90%)}
+.days{background:#fee2e2;color:#991b1b;padding:3px 12px;border-radius:99px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.note{font-size:13px;color:#64748b}
+footer{background:#16233f;color:#cbd5e1;text-align:center;padding:34px 20px;margin-top:40px}
+footer a{color:#fbbf24}
+</style></head><body>
+<nav><span class="logo">🔔 ExamAlert Punjab</span><span><button onclick="setLang('en')">English</button><button onclick="setLang('pa')">ਪੰਜਾਬੀ</button></span></nav>
+<section class="hero"><h1 id="h1">Sarkari Naukri Alerts</h1><p id="sub">Government job forms, admit cards & results — never miss a deadline</p>
+<div class="stats"><div class="stat"><b>5</b><span id="s1">Open exams</span></div><div class="stat"><b>7,000+</b><span id="s2">Posts tracked</span></div><div class="stat"><b>2</b><span id="s3">Languages</span></div></div></section>
 <main>
-<div class="card"><label id="fl">Your qualification:</label>
+<div class="panel"><input id="search" placeholder="🔍 Search exam..." oninput="render()">
+<label id="fl">Your qualification:</label>
 <select id="qual" onchange="render()"><option value="0">All</option><option value="10">10th pass</option><option value="12">12th pass</option><option value="15">Graduate</option></select></div>
-<div id="list"></div>
-<div class="card"><h3 id="plan">💳 Premium ₹149/year</h3><p id="planp">All exam alerts, admit card and result notices on WhatsApp.</p><button id="start">Start free</button>
-<p class="note" id="disc">Updated 29 Dec 2026 from public recruitment trackers — always verify on the official notification before applying.</p></div>
+<h2 id="open">📢 Open Forms</h2><div id="list"></div>
+<h2 id="how">How it works</h2>
+<div class="grid">
+<div class="card"><h3>1️⃣ <span class="how1">Pick your qualification</span></h3><p class="how1p">See only exams you can apply for.</p></div>
+<div class="card"><h3>2️⃣ <span class="how2">Set reminders</span></h3><p class="how2p">Last date, admit card and result alerts.</p></div>
+<div class="card"><h3>3️⃣ <span class="how3">Apply on time</span></h3><p class="how3p">Never lose a year to a missed form.</p></div>
+</div>
+<div class="panel" style="text-align:center"><h3 id="plan">💳 Premium ₹149/year</h3><p id="planp">All exam alerts, admit card and result notices on WhatsApp.</p><button id="start">Start free</button>
+<p class="note" id="disc">Updated 29 Dec 2026 — always verify on the official notification before applying.</p></div>
 </main>
+<footer><p><b>ExamAlert Punjab</b> — made for Punjab students 🇮🇳</p><p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p></footer>
 <script>
 const exams=[
-{name:{en:"PSPCL Clerk — 450 posts",pa:"PSPCL ਕਲਰਕ — 450 ਅਸਾਮੀਆਂ"},qual:15,age:"18–37",fee:"See notice",days:20,last:"18 Jan 2027"},
-{name:{en:"Punjab Master Cadre Teacher — 5,051 posts (detailed notice 31 Dec)",pa:"ਪੰਜਾਬ ਮਾਸਟਰ ਕਾਡਰ ਅਧਿਆਪਕ — 5,051 ਅਸਾਮੀਆਂ (ਵਿਸਥਾਰ ਨੋਟਿਸ 31 ਦਸੰਬਰ)"},qual:15,age:"See notice",fee:"See notice",days:2,last:"Notice 31 Dec 2026"},
-{name:{en:"Bank of Maharashtra Officer — 500 posts",pa:"ਬੈਂਕ ਆਫ਼ ਮਹਾਰਾਸ਼ਟਰ ਅਫ਼ਸਰ — 500 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2,last:"31 Dec 2026"},
-{name:{en:"Eastern Railway Apprentice — 3,304 slots",pa:"ਈਸਟਰਨ ਰੇਲਵੇ ਅਪ੍ਰੈਂਟਿਸ — 3,304 ਸੀਟਾਂ"},qual:10,age:"15–24",fee:"See notice",days:23,last:"21 Jan 2027"},
-{name:{en:"ASRB Technical Assistant — 1,393 posts",pa:"ASRB ਤਕਨੀਕੀ ਸਹਾਇਕ — 1,393 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2,last:"31 Dec 2026"}];
+{name:{en:"PSPCL Clerk — 450 posts",pa:"PSPCL ਕਲਰਕ — 450 ਅਸਾਮੀਆਂ"},qual:15,age:"18–37",fee:"See notice",days:20},
+{name:{en:"Punjab Master Cadre Teacher — 5,051 posts (detailed notice 31 Dec)",pa:"ਪੰਜਾਬ ਮਾਸਟਰ ਕਾਡਰ ਅਧਿਆਪਕ — 5,051 ਅਸਾਮੀਆਂ (ਵਿਸਥਾਰ ਨੋਟਿਸ 31 ਦਸੰਬਰ)"},qual:15,age:"See notice",fee:"See notice",days:2},
+{name:{en:"Bank of Maharashtra Officer — 500 posts",pa:"ਬੈਂਕ ਆਫ਼ ਮਹਾਰਾਸ਼ਟਰ ਅਫ਼ਸਰ — 500 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2},
+{name:{en:"Eastern Railway Apprentice — 3,304 slots",pa:"ਈਸਟਰਨ ਰੇਲਵੇ ਅਪ੍ਰੈਂਟਿਸ — 3,304 ਸੀਟਾਂ"},qual:10,age:"15–24",fee:"See notice",days:23},
+{name:{en:"ASRB Technical Assistant — 1,393 posts",pa:"ASRB ਤਕਨੀਕੀ ਸਹਾਇਕ — 1,393 ਅਸਾਮੀਆਂ"},qual:15,age:"See notice",fee:"See notice",days:2}];
 let lang='en';
-const T={en:{sub:"Government job forms — never miss a deadline",fl:"Your qualification:",elig:"Eligibility",age:"Age",fee:"Fee",left:"days left",rem:"Set reminder",set:"✅ Reminder set",plan:"💳 Premium ₹149/year",planp:"All exam alerts, admit card and result notices on WhatsApp.",start:"Start free",disc:"Updated 29 Dec 2026 from public recruitment trackers — always verify on the official notification before applying.",q:{10:"10th pass",12:"12th pass",15:"Graduate"}},
-pa:{sub:"ਸਰਕਾਰੀ ਨੌਕਰੀ ਦੇ ਫਾਰਮ — ਕੋਈ ਤਰੀਕ ਨਾ ਛੁੱਟੇ",fl:"ਤੁਹਾਡੀ ਯੋਗਤਾ:",elig:"ਯੋਗਤਾ",age:"ਉਮਰ",fee:"ਫੀਸ",left:"ਦਿਨ ਬਾਕੀ",rem:"Reminder ਲਗਾਓ",set:"✅ Reminder ਲੱਗ ਗਿਆ",plan:"💳 Premium ₹149/ਸਾਲ",planp:"ਸਾਰੇ exam alerts, admit card ਅਤੇ result ਸੂਚਨਾਵਾਂ WhatsApp ਤੇ।",start:"ਮੁਫ਼ਤ ਸ਼ੁਰੂ ਕਰੋ",disc:"29 ਦਸੰਬਰ 2026 ਨੂੰ ਅੱਪਡੇਟ — ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ official notification ਵਿੱਚ ਜ਼ਰੂਰ ਜਾਂਚੋ।",q:{10:"10ਵੀਂ ਪਾਸ",12:"12ਵੀਂ ਪਾਸ",15:"ਗ੍ਰੈਜੂਏਟ"}}};
+const T={en:{h1:"Sarkari Naukri Alerts",sub:"Government job forms, admit cards & results — never miss a deadline",s1:"Open exams",s2:"Posts tracked",s3:"Languages",fl:"Your qualification:",open:"📢 Open Forms",how:"How it works",elig:"Eligibility",age:"Age",fee:"Fee",left:"days left",rem:"Set reminder",set:"✅ Reminder set",plan:"💳 Premium ₹149/year",planp:"All exam alerts, admit card and result notices on WhatsApp.",start:"Start free",disc:"Updated 29 Dec 2026 — always verify on the official notification before applying.",q:{10:"10th pass",12:"12th pass",15:"Graduate"}},
+pa:{h1:"ਸਰਕਾਰੀ ਨੌਕਰੀ Alerts",sub:"ਸਰਕਾਰੀ ਫਾਰਮ, admit card ਤੇ result — ਕੋਈ ਤਰੀਕ ਨਾ ਛੁੱਟੇ",s1:"ਖੁੱਲ੍ਹੇ ਫਾਰਮ",s2:"ਅਸਾਮੀਆਂ",s3:"ਭਾਸ਼ਾਵਾਂ",fl:"ਤੁਹਾਡੀ ਯੋਗਤਾ:",open:"📢 ਖੁੱਲ੍ਹੇ ਫਾਰਮ",how:"ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",elig:"ਯੋਗਤਾ",age:"ਉਮਰ",fee:"ਫੀਸ",left:"ਦਿਨ ਬਾਕੀ",rem:"Reminder ਲਗਾਓ",set:"✅ Reminder ਲੱਗ ਗਿਆ",plan:"💳 Premium ₹149/ਸਾਲ",planp:"ਸਾਰੇ exam alerts, admit card ਅਤੇ result ਸੂਚਨਾਵਾਂ WhatsApp ਤੇ।",start:"ਮੁਫ਼ਤ ਸ਼ੁਰੂ ਕਰੋ",disc:"29 ਦਸੰਬਰ 2026 ਅੱਪਡੇਟ — ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ official notification ਜਾਂਚੋ।",q:{10:"10ਵੀਂ ਪਾਸ",12:"12ਵੀਂ ਪਾਸ",15:"ਗ੍ਰੈਜੂਏਟ"}}};
 function setLang(l){lang=l;render()}
-function render(){const t=T[lang];document.getElementById('sub').textContent=t.sub;document.getElementById('fl').textContent=t.fl;document.getElementById('plan').textContent=t.plan;document.getElementById('planp').textContent=t.planp;document.getElementById('start').textContent=t.start;document.getElementById('disc').textContent=t.disc;
-const q=+document.getElementById('qual').value;
-document.getElementById('list').innerHTML=exams.filter(e=>!q||e.qual<=q).map(e=>`<div class="card"><h3>${e.name[lang]} <span class="days">${e.days} ${t.left}</span></h3><p>${t.elig}: ${t.q[e.qual]} | ${t.age}: ${e.age} | ${t.fee}: ${e.fee}</p><button onclick="this.textContent='${t.set}'">${t.rem}</button></div>`).join('')}
+function render(){const t=T[lang];['h1','sub','s1','s2','s3','fl','open','how','plan','planp','start','disc'].forEach(id=>document.getElementById(id).textContent=t[id]);
+const q=+document.getElementById('qual').value;const kw=document.getElementById('search').value.toLowerCase();
+document.getElementById('list').innerHTML=exams.filter(e=>(!q||e.qual<=q)&&e.name.en.toLowerCase().includes(kw)).map(e=>`<div class="card"><h3>${e.name[lang]} <span class="days">${e.days} ${t.left}</span></h3><p>${t.elig}: ${t.q[e.qual]} | ${t.age}: ${e.age} | ${t.fee}: ${e.fee}</p><button onclick="this.textContent='${t.set}'">${t.rem}</button></div>`).join('')||'<div class="card">No exams found.</div>'}
 render();
 </script></body></html>
